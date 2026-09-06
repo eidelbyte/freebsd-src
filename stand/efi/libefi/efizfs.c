@@ -109,6 +109,17 @@ efi_zfs_probe(void)
 	 * pool GUID for currdev setup.
 	 */
 	STAILQ_FOREACH(hd, hdi, pd_link) {
+		/*
+		 * The whole disk first: a pool can live on a disk with no
+		 * partition table, for instance one carrying only a glabel
+		 * record with a geli and the pool beneath it.  The disk's
+		 * own handle stands for such a pool in the list.
+		 */
+		snprintf(devname, sizeof(devname), "%s%d:",
+		    efipart_hddev.dv_name, hd->pd_unit);
+		if (zfs_probe_dev(devname, &guid, false) == 0)
+			insert_zfs(hd->pd_handle, guid,
+			    hd->pd_handle == boot_img->DeviceHandle);
 		STAILQ_FOREACH(pd, &hd->pd_part, pd_link) {
 			snprintf(devname, sizeof(devname), "%s%dp%d:",
 			    efipart_hddev.dv_name, hd->pd_unit, pd->pd_unit);
