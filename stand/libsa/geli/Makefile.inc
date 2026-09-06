@@ -15,7 +15,7 @@ SRCS+=		${i}
 
 # local GELI Implementation
 .PATH: ${SYSDIR}/geom/eli
-.for i in gelidev.c geli_metadata.c
+.for i in gelidev.c geli_metadata.c labeldev.c
 CFLAGS.${i}+= -I${LDRSRC}
 SRCS+=		${i}
 .endfor

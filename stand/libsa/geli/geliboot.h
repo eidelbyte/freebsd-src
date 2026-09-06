@@ -87,6 +87,7 @@ int geli_passphrase(struct geli_dev *gdev, char *pw);
  * Libsa device-and-file-level interface.
  */
 void geli_probe_and_attach(struct open_file *f);
+void label_probe_and_attach(struct open_file *f);
 
 /*
  * Manage key data.

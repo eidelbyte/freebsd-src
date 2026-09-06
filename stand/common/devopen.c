@@ -56,6 +56,15 @@ devopen(struct open_file *f, const char *fname, const char **file)
 
 #ifdef LOADER_GELI_SUPPORT
 	/*
+	 * If f->f_dev ends in a glabel record, this attaches the label code
+	 * to the open_file by replacing f->f_dev and f_devdata with pointers
+	 * to a label_devdesc, which presents the provider one sector shorter
+	 * and named label/NAME, the way the kernel publishes it.  It runs
+	 * first so that the geli probe looks in the right sector and names
+	 * the label.
+	 */
+	label_probe_and_attach(f);
+	/*
 	 * If f->f_dev is geli-encrypted and we can decrypt it (will prompt for
 	 * pw if needed), this will attach the geli code to the open_file by
 	 * replacing f->f_dev and f_devdata with pointers to a geli_devdesc.
